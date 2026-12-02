@@ -1,6 +1,6 @@
 # Girl in the Cloud
 
-**Alisha Pandit · Aspiring Cloud Engineer***
+**Alisha Pandit · Aspiring Cloud Engineer**
 
 Soft aesthetics. Strong architecture.
 
