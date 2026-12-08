@@ -73,7 +73,7 @@ def render(request,title,*,template="page.html",status=200,**context):
     return HTMLResponse(html,status_code=status)
 
 @app.get("/")
-def home(request:Request):return render(request,"Alisha Pandit · Aspiring Cloud Engineer",template="home.html",articles=posts())
+def home(request:Request):return render(request,"Portfolio",template="home.html",articles=posts())
 
 @app.get("/projects/{slug}")
 def project(request:Request,slug:str):
@@ -92,12 +92,6 @@ def article(request:Request,slug:str):
     if not item:raise HTTPException(404)
     related=[a for a in articles if a!=item and (a["category"]==item["category"] or set(a["tags"])&set(item["tags"]))]
     return render(request,item["title"],article=item,kicker="FIELD NOTE",related=related[:3],desc=item["summary"])
-
-@app.get("/certificates/{idx}")
-def certificate(request:Request,idx:int):
-    if not 0<=idx<len(P["certificates"]):raise HTTPException(404)
-    cert=P["certificates"][idx]
-    return render(request,cert["name"],cert=cert,kicker="CERTIFICATION")
 
 @app.get("/resume")
 def resume(request:Request):return render(request,"Professional résumé",mode="resume",kicker=P["name"].upper())
@@ -188,7 +182,7 @@ def robots(request:Request):return Response(f"User-agent: *\nDisallow: /admin\nD
 @app.get("/sitemap.xml")
 def sitemap(request:Request):
     root=Element("urlset",xmlns="http://www.sitemaps.org/schemas/sitemap/0.9")
-    paths=["/","/blog","/resume","/status"]+["/projects/"+p["slug"] for p in P["projects"]]+["/blog/"+a["slug"] for a in posts()]+[f"/certificates/{i}" for i in range(len(P["certificates"]))]
+    paths=["/","/blog","/resume","/status"]+["/projects/"+p["slug"] for p in P["projects"]]+["/blog/"+a["slug"] for a in posts()]
     for path in paths:SubElement(SubElement(root,"url"),"loc").text=origin(request)+path
     return Response(tostring(root,encoding="utf-8"),media_type="application/xml")
 

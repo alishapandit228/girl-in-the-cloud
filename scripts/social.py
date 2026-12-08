@@ -12,8 +12,8 @@ def generate():
         except OSError:return ImageFont.load_default(size=size)
     ink="#59465f"
     d.text((90,72),"A L I S H A   P A N D I T",font=font("DejaVuSans.ttf",22),fill=ink)
-    d.text((78,156),"Girl in",font=font("DejaVuSerif.ttf",112),fill=ink)
-    d.text((78,269),"the Cloud.",font=font("DejaVuSerif-Italic.ttf",112),fill=ink)
+    d.text((78,156),"ALISHA",font=font("DejaVuSerif.ttf",112),fill=ink)
+    d.text((78,269),"PANDIT.",font=font("DejaVuSerif-Italic.ttf",112),fill=ink)
     d.text((88,507),"Soft aesthetics. Strong architecture.",font=font("DejaVuSans.ttf",30),fill=ink)
     d.ellipse((800,145,1110,455),outline="#b699ad",width=3)
     d.ellipse((813,158,1097,442),outline="#b699ad",width=1)

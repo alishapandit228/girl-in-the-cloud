@@ -1,10 +1,10 @@
-# Girl in the Cloud
+# Alisha Pandit — Personal Portfolio
 
 **Alisha Pandit · Aspiring Cloud Engineer**
 
 Soft aesthetics. Strong architecture.
 
-A personal portfolio built around an illustrated cloud atlas. Four project islands open individual engineering case studies. A miniature desk, architecture layers and achievement diary introduce Alisha’s work and learning goals.
+A personal portfolio built around an illustrated cloud atlas. Four project islands open individual engineering case studies. A miniature desk, architecture layers and achievement diary introduce Alisha’s work, leadership roles and achievements.
 
 ![Desktop portfolio homepage](docs/screenshots/desktop.webp)
 
@@ -42,7 +42,6 @@ Restart the server after the first frontend build. To run the PostgreSQL and Ngi
 | / | Cloud atlas, learning, achievements, GitHub activity and contact form |
 | /projects/{slug} | Project scope, technical approach, architecture and available source |
 | /blog | Search and filter published Markdown articles |
-| /certificates/0 | Certificate details and optional PDF/image preview |
 | /resume | Approved professional PDF when configured |
 | /admin | Owner sign-in and date-filtered visitor report |
 | /status and /api/health | Public service and database health information |

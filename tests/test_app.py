@@ -22,9 +22,9 @@ class PortfolioTests(unittest.TestCase):
     def tearDown(self):
         self.client.__exit__(None,None,None);self.env.stop();self.tmp.cleanup()
     def test_public_routes(self):
-        for path in ["/","/blog","/status","/resume","/admin","/api/health","/robots.txt","/sitemap.xml","/art/social.png"]+[f"/projects/{p['slug']}" for p in main.P["projects"]]+["/certificates/0","/certificates/1"]:
+        for path in ["/","/blog","/status","/resume","/admin","/api/health","/robots.txt","/sitemap.xml","/art/social.png"]+[f"/projects/{p['slug']}" for p in main.P["projects"]]:
             with self.subTest(path=path):self.assertEqual(self.client.get(path).status_code,200)
-        for path in ["/projects/nonexistent","/blog/linux-permissions","/certificates/-1","/missing"]:self.assertEqual(self.client.get(path).status_code,404)
+        for path in ["/projects/nonexistent","/blog/linux-permissions","/certificates/0","/missing"]:self.assertEqual(self.client.get(path).status_code,404)
         self.assertEqual(self.client.get("/resume/download").status_code,200)
     def test_privacy_and_owner(self):
         today=str(date.today());url=f"/api/report?start={today}&end={today}"
@@ -77,22 +77,27 @@ class PortfolioTests(unittest.TestCase):
                 with self.assertRaises(svc.HTTPException):await fail.read("x")
             fail.load.assert_awaited_once()
         asyncio.run(check())
-    def test_resume_and_certificate_assets(self):
-        # Use temporary public fixtures. Keep sample documents outside tracked personal assets.
-        with tempfile.TemporaryDirectory(dir=main.PUBLIC) as directory:
-            folder=Path(directory)
-            pdf=folder/"resume.pdf"
-            pdf.write_bytes(b"%PDF-1.4 fixture")
-            asset="/assets/"+folder.name+"/resume.pdf"
-            cert={**main.P["certificates"][0],"file":asset,"verify":"https://example.org/verify"}
-            with patch.dict(main.P,{"resume":asset,"certificates":[cert]}):
-                self.assertIn("iframe",self.client.get("/resume").text)
-                download=self.client.get("/resume/download")
-                self.assertEqual(download.content,pdf.read_bytes())
-                self.assertIn("attachment",download.headers["content-disposition"])
-                self.assertIn("Verify with issuer",self.client.get("/certificates/0").text)
-                cert["file"]="/art/hero.svg"
-                self.assertIn('src="/art/hero.svg"',self.client.get("/certificates/0").text)
+    def test_resume_opens_in_new_tab_and_certificates_are_removed(self):
+        home=self.client.get("/").text
+        self.assertIn('href="/resume" target="_blank" rel="noopener noreferrer"',home)
+        self.assertIn("ALISHA",home)
+        self.assertIn("PANDIT.",home)
+        self.assertIn("IEEE ITS Student Branch",home)
+        self.assertIn("Vice Chair",home)
+        self.assertIn("Google Student Ambassador",home)
+        self.assertIn("GID: 18447",home)
+        self.assertIn("HackBite 4.0",home)
+        self.assertIn("Top 5 Finalist",home)
+        self.assertIn("Global Institute of Technology",home)
+        self.assertNotIn("Certificates",home)
+        self.assertNotIn("/certificates/",self.client.get("/sitemap.xml").text)
+        self.assertEqual(self.client.get("/certificates/0").status_code,404)
+        resume=self.client.get("/resume").text
+        self.assertIn('href="/assets/media/resume.pdf" target="_blank" rel="noopener noreferrer"',resume)
+        self.assertIn('src="/assets/media/resume.pdf"',resume)
+        download=self.client.get("/resume/download")
+        self.assertEqual(download.status_code,200)
+        self.assertEqual(download.headers["content-type"],"application/pdf")
     def test_assets_and_metadata(self):
         html=self.client.get("/projects/labquest").text
         self.assertIn('rel="canonical"',html);self.assertIn("application/ld+json",html)
