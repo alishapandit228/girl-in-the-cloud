@@ -90,25 +90,10 @@
 <a href="/blog/{{ a.slug }}">{{ a.title }}</a>
 {% endfor %}
 {% endif %}
-{% elif cert %}
-<p>{{ cert.issuer }} · Issued {{ cert.date }}</p>
-{% if cert.file %}
-{% if cert.file.lower().endswith('.pdf') %}
-<iframe title="{{ cert.name }} certificate" src="{{ cert.file }}"></iframe>
-{% else %}
-<img src="{{ cert.file }}" alt="{{ cert.name }} certificate">
-{% endif %}
-<a href="{{ cert.file }}" download>Download certificate</a>
-{% else %}
-<p>Certificate preview pending.</p>
-{% endif %}
-{% if cert.verify %}
-<a href="{{ cert.verify }}">Verify with issuer ↗</a>
-{% endif %}
 {% elif mode=='resume' %}
 {% if p.resume %}
 <iframe title="Professional résumé" src="{{ p.resume }}"></iframe>
-<div class="choices"><a href="{{ p.resume }}">Open PDF</a><a href="/resume/download" download>Download PDF</a>
+<div class="choices"><a href="{{ p.resume }}" target="_blank" rel="noopener noreferrer">Open PDF ↗</a><a href="/resume/download" download>Download PDF</a>
 </div>
 {% else %}
 <p>The professional résumé PDF is pending publication.</p><a href="/#about">Read my background →</a>

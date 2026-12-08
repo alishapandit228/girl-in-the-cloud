@@ -49,12 +49,30 @@ addEventListener("scroll", () => {
 }, {passive:true});
 const cursorMedia = matchMedia("(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference)");
 const cursor = $(".cursor");
-document.addEventListener("pointermove",e => {
-  if (!cursorMedia.matches) return;
-  cursor.style.display = "block";
-  cursor.style.transform = "translate(" + (e.clientX+12) + "px," + (e.clientY+13) + "px)";
-});
-document.documentElement.addEventListener("pointerleave",() => $(".cursor").style.display="none");
+if (cursor && cursorMedia.matches) {
+  document.documentElement.dataset.customCursor = "true";
+  document.addEventListener("pointermove",e => {
+    if (!cursorMedia.matches) return;
+    cursor.style.display = "block";
+    cursor.style.transform = "translate3d(" + (e.clientX+12) + "px," + (e.clientY+13) + "px,0)";
+  }, {passive:true});
+  document.addEventListener("pointerover",e => {
+    const target = e.target instanceof Element ? e.target : null;
+    cursor.classList.toggle("is-hover", Boolean(target?.closest("a,button,input,select,textarea,summary,[role=button]")));
+  }, {passive:true});
+  document.documentElement.addEventListener("pointerleave",() => {
+    cursor.style.display = "none";
+    cursor.classList.remove("is-hover");
+  });
+  cursorMedia.addEventListener("change",e => {
+    if (e.matches) document.documentElement.dataset.customCursor = "true";
+    else {
+      delete document.documentElement.dataset.customCursor;
+      cursor.style.display = "none";
+      cursor.classList.remove("is-hover");
+    }
+  });
+}
 const contact = $("#contact-form");
 if (contact) contact.onsubmit = async e => {
   e.preventDefault(); const status = $("[role=status]",contact); const submit = $("button",contact);

@@ -898,3 +898,21 @@ main > section.journal {
   .entering .hero .atlas { animation: mobile-enter .45s ease-out; }
   @keyframes mobile-enter { from { opacity: .8; } to { opacity: 1; } }
 }
+
+@media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference) {
+  html[data-custom-cursor="true"], html[data-custom-cursor="true"] * { cursor:none !important; }
+}
+.cursor { will-change:transform; transition:font-size .14s ease,color .14s ease; filter:drop-shadow(0 2px 3px #59465f35); }
+.cursor.is-hover { font-size:21px; color:var(--accent); }
+.hero-name { font-size:clamp(70px,8.4vw,132px); letter-spacing:-.065em; text-transform:uppercase; white-space:nowrap; }
+.roles-heading { margin:34px 0 16px; }
+.roles-heading h3 { margin-top:8px; font-size:32px; }
+.roles-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:15px; }
+.role-card h3 { margin-top:12px; }
+.achievement-highlight { border-color:var(--accent); background:linear-gradient(135deg,var(--sheet),var(--tint)); }
+.achievement-highlight h3 { margin-top:12px; }
+.achievement-highlight p strong { color:var(--accent); }
+@media(max-width:700px) {
+ .hero-name { font-size:clamp(64px,18vw,86px); letter-spacing:-.06em; }
+ .roles-grid { grid-template-columns:1fr; }
+}

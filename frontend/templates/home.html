@@ -6,11 +6,11 @@
 <div class="wrap herogrid">
 <div class="intro">
 <div class="eyebrow"><i></i> ALISHA’S PERSONAL PORTFOLIO</div>
-<h1>Girl in<br>the <em>Cloud.</em>
+<h1 class="hero-name">ALISHA<br><em>PANDIT.</em>
 </h1>
 <p class="tagline">{{ p.tagline }}</p>
 <p class="lede">Hi, I’m <strong>{{ p.name }}</strong>, an {{ p.title|lower }} exploring the infrastructure behind the applications we use.</p>
-<div class="actions"><a class="btn primary" href="#projects">Explore projects <span>↗</span></a><a class="btn" href="/resume">View résumé <span>→</span></a>
+<div class="actions"><a class="btn primary" href="#projects">Explore projects <span>↗</span></a><a class="btn" href="/resume" target="_blank" rel="noopener noreferrer">View résumé <span>↗</span></a>
 </div>
 <div class="hero-profile"><img src="{{ p.portrait or '/art/seal.svg' }}" alt="{{ p.name if p.portrait else '' }}"><span>{{ p.name if p.portrait else 'Portrait placeholder' }}</span>
 {% if p.linkedin %}
@@ -65,7 +65,7 @@
 <div class="wrap block split">
 <div>
 <div class="eyebrow"><i></i> ABOUT ALISHA</div>
-<h2>Meet the girl<br><em>behind the cloud.</em>
+<h2>Meet Alisha<br><em>beyond the code.</em>
 </h2>
 <p>{{ p.intro }}</p>
 {% if p.portrait %}
@@ -131,16 +131,27 @@
 </li>
 {% endfor %}
 </ol>
-<div class="diary">
-{% for c in p.certificates %}
-<a class="paper" href="/certificates/{{ loop.index0 }}"><small>{{ c.date }}</small>
-<h3>{{ c.name }}</h3>
-<p>{{ c.issuer }} · Certificate details ↗</p></a>
-{% endfor %}
-<article class="paper"><small>STUDENT LEADERSHIP</small>
-<h3>IEEE ITS Vice Chair</h3>
-<p>SVIT Student Branch Chapter</p>
+<div class="sectionhead roles-heading">
+<div><div class="eyebrow"><i></i> ROLES &amp; POSITIONS</div><h3>Where I contribute.</h3></div>
+</div>
+<div class="roles-grid">
+{% for role in p.roles %}
+<article class="paper role-card"><small>{{ role.organization }}</small>
+<h3>{{ role.position }}</h3>
+{% if role.detail %}<p>{{ role.detail }}</p>{% endif %}
 </article>
+{% endfor %}
+</div>
+<div class="sectionhead roles-heading">
+<div><div class="eyebrow"><i></i> ACHIEVEMENTS</div><h3>Milestones worth celebrating.</h3></div>
+</div>
+<div class="diary achievement-grid">
+{% for achievement in p.achievements %}
+<article class="paper achievement-highlight"><small>{{ achievement.organizer }}</small>
+<h3>{{ achievement.name }}</h3>
+<p><strong>{{ achievement.result }}</strong></p>
+</article>
+{% endfor %}
 </div>
 {% if p.gallery %}
 <div class="diary">
@@ -186,7 +197,7 @@
 {% if p.email %}
 <a href="mailto:{{ p.email }}">Email ↗</a>
 {% endif %}
-<a href="/resume">Résumé ↗</a>
+<a href="/resume" target="_blank" rel="noopener noreferrer">Résumé ↗</a>
 </div>
 </div>
 <form id="contact-form" class="panel">
