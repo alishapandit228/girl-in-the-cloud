@@ -12,7 +12,7 @@ if __name__=="__main__":
         expect(page.get_by_role("heading",name="ALISHA PANDIT.")).to_be_visible()
         expect(page.locator(".cursor")).to_have_count(1)
         expect(page.locator('.actions a[href="/resume"]')).to_have_attribute("target","_blank")
-        expect(page.get_by_text("Google Student Ambassador")).to_be_visible()
+        expect(page.get_by_role("heading",name="Google Student Ambassador",exact=True)).to_be_visible()
         expect(page.get_by_text("GID: 18447")).to_be_visible()
         expect(page.get_by_text("HackBite 4.0")).to_be_visible()
         expect(page.get_by_text("Top 5 Finalist")).to_be_visible()
